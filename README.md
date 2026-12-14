@@ -10,6 +10,7 @@ SM8250 boards share belong here, board wiring stays in the device repository.
 | `configs/sm8250.config` | SM8250 platform settings in the Linux Kconfig form the source pin uses; the XNU build reads the `CONFIG_XNU_*` keys and ignores the rest |
 | `dts/sm8250.dtsi` | Mainline SM8250 device tree (Linux v6.12) as the reference for controller resources |
 | `patches/xnu/series` | XNU patch series applied for this SoC (empty while nothing is shared) |
+| `kits/` | Shared SM8250 platform operations (none extracted yet; see `kits/README.md`) |
 | `AGENTS.md` | What this repository owns, what the device repositories own, and the commands that resolve a device against it |
 
 Used by [UniXNU-kebab](https://github.com/chizuki67889/UniXNU-kebab) through the
@@ -25,6 +26,25 @@ this file: the vendor firmware carries properties (UFS host at `0x01D84000`,
 Board-specific values (memory, UART, framebuffer, UEFI FD load region, host
 addresses) therefore live in the device repository and in its `porting.toml`,
 not here.
+
+## Build
+
+Run from a UniXNU checkout with a device repository as the target:
+
+```sh
+./unixnu defconfig <device>_defconfig -D ../UniXNU-<device>
+./unixnu fetch -D ../UniXNU-<device>
+./unixnu status --json -D ../UniXNU-<device>
+./unixnu tree -D ../UniXNU-<device>
+```
+
+## Verified devices
+
+No SM8250 device is complete yet. The OnePlus 8T (kebab) port is in bring-up:
+firmware, boot menu, payload and DarwinBoot run, the kernel reaches `mountroot`
+and the UFS link is up, while the first UFS command is still blocked. Its
+[record](https://github.com/chizuki67889/UniXNU-kebab/blob/main/porting.toml)
+carries the current state.
 
 ## Platform constants
 
