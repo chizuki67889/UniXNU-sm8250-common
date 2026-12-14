@@ -1,6 +1,9 @@
 # kits
 
-Shared SM8250 platform operations live here, each as a directory with a
-`Kit.toml`. None are extracted yet: the kebab bring-up keeps its board code in
-the device repository and its UEFI side in `uefi-kebab`. An operation moves here
-when a second SM8250 board needs the same code.
+Shared SM8250 platform operations live here, each as a directory. The first is
+`Sm8250Platform`: the SM8250 platform constants that kernel and firmware code
+share, mirroring `dts/sm8250.dtsi`.
+
+A kit is selected like any shared component once the upstream component catalog
+(`components.toml` in UniXNU) lists it with `kind = "kit"`, this repository and
+`path = "kits/<name>"`; a board then adds its ID to `[components] include`.

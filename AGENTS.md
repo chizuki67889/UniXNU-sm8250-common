@@ -10,7 +10,8 @@ Read the following before editing:
 | Task | Required reading |
 | --- | --- |
 | Every change | [Porting](https://unixnu.com/porting/), [SoC support](https://unixnu.com/porting/soc-support), [device repository](https://unixnu.com/porting/device-repository) |
-| Hardware | [Device trees](https://unixnu.com/porting/device-tree), `dts/`, the selected board DTS |
+| Hardware | [Device trees](https://unixnu.com/porting/device-tree), `dts/sm8250.dtsi` (shared nodes), the selected board DTS |
+| Shared platform data | `kits/Sm8250Platform/`, `soc.toml` |
 | Kernel | [Source and patches](https://unixnu.com/xnu/source-and-patches), `patches/xnu/series` |
 | Components | [Component catalog](https://unixnu.com/reference/components), `soc.toml` |
 
