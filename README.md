@@ -7,7 +7,7 @@ SM8250 boards share belong here, board wiring stays in the device repository.
 | Path | Contents |
 | --- | --- |
 | `soc.toml` | Format 2 SoC description: source pin and component selection |
-| `configs/sm8250.config` | Kernel configuration fragment shared by SM8250 devices |
+| `configs/sm8250.config` | SM8250 platform settings in the Linux Kconfig form the source pin uses; the XNU build reads the `CONFIG_XNU_*` keys and ignores the rest |
 | `dts/sm8250.dtsi` | Mainline SM8250 device tree (Linux v6.12) as the reference for controller resources |
 | `patches/xnu/series` | XNU patch series applied for this SoC (empty while nothing is shared) |
 | `AGENTS.md` | What this repository owns, what the device repositories own, and the commands that resolve a device against it |
